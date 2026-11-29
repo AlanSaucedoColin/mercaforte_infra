@@ -1,0 +1,27 @@
+"Identificador","Tipo de documento de referencia","Rol","Nivel","Si el usuario es el propietario","Seleccionar","Leer","Escribir","Crear","Eliminar","Validar","Cancelar","Rectificar","Reporte","Exportar","Importar","Compartir","Imprimir","Correo electrónico","Máscara","Suplantar"
+"di4i892is1","Pricing Rule","MERCAFORTE Operador de almacén",0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0
+"oc2babkh7u","Data Import","MERCAFORTE Operador de almacén",0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+"fqs02p7ek4","Cost Center","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqr92uqesa","Account","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqq8s8vb6s","Stock Entry Type","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqqi85rhuk","Territory","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqp1rjdq3r","Supplier Group","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqprddp4fg","Customer Group","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqo108qsac","Currency","MERCAFORTE Operador de almacén",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqo6q69j95","Address","MERCAFORTE Operador de almacén",0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqo5thtj8j","Company","MERCAFORTE Operador de almacén",0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqnbovhcif","Price List","MERCAFORTE Operador de almacén",0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqm05tmjss","Item Price","MERCAFORTE Operador de almacén",0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"fqm56e3t5f","Stock Ledger Entry","MERCAFORTE Operador de almacén",0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+"fqmhb98ql2","Delivery Note","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0
+"fqmt50v8b3","Stock Reservation Entry","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0
+"fqla1jjlt7","Sales Order","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0
+"fqkojupunk","Stock Entry","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0
+"fqkq9t5v1o","Purchase Receipt","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0
+"fqkicj2qt3","Vehicle","MERCAFORTE Operador de almacén",0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0
+"fqk6dgvb8n","Supplier","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
+"fqj792ep2a","Customer","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
+"fqjf3l4fs8","UOM","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
+"fqi1uqr4rn","Item Group","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+"fqikjskk12","Item","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
+"fqh7k74p41","Warehouse","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
