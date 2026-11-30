@@ -1,21 +1,21 @@
 services:
   configurator:
-    platform: linux/arm64
+    platform: linux/amd64
 
   backend:
-    platform: linux/arm64
+    platform: linux/amd64
 
   frontend:
-    platform: linux/arm64
+    platform: linux/amd64
 
   websocket:
-    platform: linux/arm64
+    platform: linux/amd64
 
   queue-short:
-    platform: linux/arm64
+    platform: linux/amd64
 
   queue-long:
-    platform: linux/arm64
+    platform: linux/amd64
 
   scheduler:
-    platform: linux/arm64
+    platform: linux/amd64
