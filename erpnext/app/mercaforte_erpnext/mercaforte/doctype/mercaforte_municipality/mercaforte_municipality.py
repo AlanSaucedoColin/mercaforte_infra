@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class MercaforteEstado(Document):
+class MercaforteMunicipality(Document):
 	pass

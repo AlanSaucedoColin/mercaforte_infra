@@ -25,3 +25,17 @@
 "fqi1uqr4rn","Item Group","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
 "fqikjskk12","Item","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
 "fqh7k74p41","Warehouse","MERCAFORTE Operador de almacén",0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0
+"employee-employee","Employee","Employee",0,0,0,1,0,0,0,0,0,0,1,0,0,0,1,1,0,0
+"employee-hr-user","Employee","HR User",0,0,0,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0
+"employee-hr-manager","Employee","HR Manager",0,0,0,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0
+"employee-accounts-manager","Employee","Accounts Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-accounts-user","Employee","Accounts User",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-delivery-manager","Employee","Delivery Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-fleet-manager","Employee","Fleet Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-manufacturing-manager","Employee","Manufacturing Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-manufacturing-user","Employee","Manufacturing User",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-projects-user","Employee","Projects User",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-quality-manager","Employee","Quality Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-sales-master-manager","Employee","Sales Master Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-stock-manager","Employee","Stock Manager",0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+"employee-mercaforte-operador","Employee","MERCAFORTE Operador de almacén",0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0

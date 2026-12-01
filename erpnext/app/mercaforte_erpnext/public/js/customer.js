@@ -1,9 +1,9 @@
 (() => {
-	const estado = "custom_mercaforte_estado";
-	const municipio = "custom_mercaforte_municipio";
-	const latitud = "custom_mercaforte_latitud";
-	const longitud = "custom_mercaforte_longitud";
-	const abrir_mapa = "custom_mercaforte_abrir_mapa";
+	const state_field = "custom_mercaforte_state";
+	const municipality_field = "custom_mercaforte_municipality";
+	const latitude_field = "custom_mercaforte_latitude";
+	const longitude_field = "custom_mercaforte_longitude";
+	const open_map_field = "custom_mercaforte_open_map";
 	// INEGI municipal seats, indexed by the municipality code stored on Customer.
 	const cabeceras_morelos = {
 		"17001": [18.6000017, -99.3695142],
@@ -53,14 +53,14 @@
 			title: __("Ubicación de la tienda"),
 			size: "large",
 			fields: [
-				{ fieldname: "mapa", fieldtype: "Geolocation", label: __("Mapa") },
+				{ fieldname: "map", fieldtype: "Geolocation", label: __("Mapa") },
 				{
-					fieldname: "borrar", fieldtype: "Button", label: __("Borrar ubicación"),
+					fieldname: "clear_location", fieldtype: "Button", label: __("Borrar ubicación"),
 					click: () => set_marker(null),
 				},
 			],
 		});
-		const field = dialog.get_field("mapa");
+		const field = dialog.get_field("map");
 		// Geolocation listens for every dialog's shown event. Reuse one control
 		// and initialize it only when its own dialog is visible.
 		const make_map = field.make_map.bind(field);
@@ -81,7 +81,7 @@
 		function set_marker(point) {
 			marker?.remove();
 			marker = point ? L.marker(point, { draggable: editable }).addTo(field.map) : null;
-			dialog.get_field("borrar").toggle(editable && Boolean(marker));
+			dialog.get_field("clear_location").toggle(editable && Boolean(marker));
 		}
 
 		dialog.on_hide = () => {
@@ -93,12 +93,12 @@
 			editable = can_edit;
 			dialog.on_page_show = () => {
 				field.make_map();
-				const lat = Number(doc[latitud]) || 0;
-				const lng = Number(doc[longitud]) || 0;
+				const lat = Number(doc[latitude_field]) || 0;
+				const lng = Number(doc[longitude_field]) || 0;
 				const point = lat || lng ? [lat, lng] : null;
 				set_marker(point);
 				field.map.invalidateSize();
-				const center = L.latLng(point || cabeceras_morelos[doc[municipio]] || cuernavaca);
+				const center = L.latLng(point || cabeceras_morelos[doc[municipality_field]] || cuernavaca);
 				const bounds = center.toBounds(2000);
 				// Fit the horizontal span independently of the dialog's aspect ratio.
 				const width = L.latLngBounds([center.lat, bounds.getWest()], [center.lat, bounds.getEast()]);
@@ -110,8 +110,8 @@
 				if (editable && frm.doc === doc && cur_frm === frm) {
 					const point = marker?.getLatLng().wrap();
 					await frm.set_value({
-						[latitud]: flt(point?.lat, frm.get_field(latitud).get_precision()),
-						[longitud]: flt(point?.lng, frm.get_field(longitud).get_precision()),
+						[latitude_field]: flt(point?.lat, frm.get_field(latitude_field).get_precision()),
+						[longitude_field]: flt(point?.lng, frm.get_field(longitude_field).get_precision()),
 					});
 				}
 				dialog.hide();
@@ -125,32 +125,32 @@
 		await frappe.require(["leaflet.bundle.js", "leaflet.bundle.css"]);
 		if (cur_frm !== frm || frm.doc !== doc) return;
 		const can_edit = !frm.read_only && !frappe.boot.read_only &&
-			[latitud, longitud].every((name) => frm.get_field(name).get_status() === "Write");
+			[latitude_field, longitude_field].every((name) => frm.get_field(name).get_status() === "Write");
 		picker ??= make_picker();
 		picker(frm, doc, can_edit);
 	}
 
 	frappe.ui.form.on("Customer", {
 		setup(frm) {
-			const control = frm.get_field(municipio);
+			const control = frm.get_field(municipality_field);
 			if (control) {
-				mercaforte_erpnext.customer_location.configure_municipio(control, () => frm.doc[estado]);
+				mercaforte_erpnext.customer_location.configure_municipality(control, () => frm.doc[state_field]);
 			}
 		},
 		refresh(frm) {
-			const statuses = [latitud, longitud].map((name) => frm.get_field(name)?.get_status());
-			frm.set_df_property(abrir_mapa, "icon", "map-pin");
-			frm.toggle_display(abrir_mapa, statuses.every((status) => status === "Read" || status === "Write"));
+			const statuses = [latitude_field, longitude_field].map((name) => frm.get_field(name)?.get_status());
+			frm.set_df_property(open_map_field, "icon", "map-pin");
+			frm.toggle_display(open_map_field, statuses.every((status) => status === "Read" || status === "Write"));
 		},
-		[abrir_mapa]: open_map,
-		[estado](frm) {
-			const control = frm.get_field(municipio);
+		[open_map_field]: open_map,
+		[state_field](frm) {
+			const control = frm.get_field(municipality_field);
 			if (!control) return;
-			return mercaforte_erpnext.customer_location.estado_changed(
+			return mercaforte_erpnext.customer_location.state_changed(
 				control,
-				frm.doc[estado],
-				frm.doc[municipio],
-				() => frm.set_value(municipio, "")
+				frm.doc[state_field],
+				frm.doc[municipality_field],
+				() => frm.set_value(municipality_field, "")
 			);
 		},
 	});

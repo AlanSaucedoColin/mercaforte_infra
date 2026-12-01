@@ -9,11 +9,12 @@ from frappe.model.rename_doc import get_link_fields
 
 from mercaforte_erpnext.customer import read_store_point
 
-STATE = "Mercaforte Estado"
-MUNICIPALITY = "Mercaforte Municipio"
+STATE = "Mercaforte State"
+MUNICIPALITY = "Mercaforte Municipality"
+# Historical source column; this is not an active form field.
 OLD_MAP = "custom_mercaforte_ubicacion"
-LATITUDE = "custom_mercaforte_latitud"
-LONGITUDE = "custom_mercaforte_longitud"
+LATITUDE = "custom_mercaforte_latitude"
+LONGITUDE = "custom_mercaforte_longitude"
 
 
 def execute():

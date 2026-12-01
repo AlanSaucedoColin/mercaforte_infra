@@ -5,15 +5,15 @@ from frappe import _
 
 
 def validate_store_location(doc, method=None):
-	if doc.get("custom_mercaforte_estado") != "17":
+	if doc.get("custom_mercaforte_state") != "17":
 		frappe.throw(_("Selecciona Morelos como estado de la tienda."))
 
-	municipio = doc.get("custom_mercaforte_municipio")
-	if not municipio or frappe.db.get_value("Mercaforte Municipio", municipio, "estado") != "17":
+	municipality = doc.get("custom_mercaforte_municipality")
+	if not municipality or frappe.db.get_value("Mercaforte Municipality", municipality, "state") != "17":
 		frappe.throw(_("Selecciona un municipio de Morelos."))
 
-	doc.custom_mercaforte_latitud = _coordinate(doc.get("custom_mercaforte_latitud"), _("Latitud"), 90)
-	doc.custom_mercaforte_longitud = _coordinate(doc.get("custom_mercaforte_longitud"), _("Longitud"), 180)
+	doc.custom_mercaforte_latitude = _coordinate(doc.get("custom_mercaforte_latitude"), _("Latitud"), 90)
+	doc.custom_mercaforte_longitude = _coordinate(doc.get("custom_mercaforte_longitude"), _("Longitud"), 180)
 
 
 def _coordinate(value, label, limit):

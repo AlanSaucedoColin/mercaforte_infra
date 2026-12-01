@@ -1,5 +1,5 @@
 "Identificador","Correo electrónico","Primer Nombre","Habilitado","Idioma","Zona Horaria","Tipo de usuario","Espacio de trabajo predeterminado","Enviar Email de bienvenida","Identificador (Roles Asignados)","Rol (Roles Asignados)","Identificador (Módulos de Bloque)","Módulo (Módulos de Bloque)","Establecer nueva contraseña"
-"operador@mercaforte.com.mx","operador@mercaforte.com.mx","Operador de almacén",1,"es","America/Mexico_City","System User","Stock",0,"fqttfj0n4e","MERCAFORTE Operador de almacén","fqttgmfqca","Accounts","Saca95-2015alan"
+"operador@mercaforte.com.mx","operador@mercaforte.com.mx","Operador de almacén",1,"es","America/Mexico_City","System User","Stock",0,"fqttfj0n4e","MERCAFORTE Operador de almacén","fqttgmfqca","Accounts","operador@mercaforte.com.mx"
 "","","","","","","","","","","","fqtl4j5msi","Assets",""
 "","","","","","","","","","","","fqtf9m355f","Automation",""
 "","","","","","","","","","","","fqtvrq2fg2","Build",""

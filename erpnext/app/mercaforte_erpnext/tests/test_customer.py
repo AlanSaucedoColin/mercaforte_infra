@@ -9,20 +9,20 @@ from mercaforte_erpnext.customer import read_store_point, validate_store_locatio
 class TestStoreLocation(UnitTestCase):
 	def setUp(self):
 		super().setUp()
-		self.doc = frappe._dict(custom_mercaforte_estado="17", custom_mercaforte_municipio="17007")
-		self.municipio_estado = self.enterContext(patch.object(frappe.db, "get_value", return_value="17"))
+		self.doc = frappe._dict(custom_mercaforte_state="17", custom_mercaforte_municipality="17007")
+		self.municipality_state = self.enterContext(patch.object(frappe.db, "get_value", return_value="17"))
 
 	def test_territory_is_required_and_limited_to_morelos(self):
-		for estado, municipio in ((None, "17007"), ("09", "17007"), ("17", None), ("17", "")):
-			with self.subTest(estado=estado, municipio=municipio), self.assertRaises(frappe.ValidationError):
-				doc = frappe._dict(custom_mercaforte_estado=estado, custom_mercaforte_municipio=municipio)
+		for state, municipality in ((None, "17007"), ("09", "17007"), ("17", None), ("17", "")):
+			with self.subTest(state=state, municipality=municipality), self.assertRaises(frappe.ValidationError):
+				doc = frappe._dict(custom_mercaforte_state=state, custom_mercaforte_municipality=municipality)
 				validate_store_location(doc)
 
 		for parent_state in (None, "09"):
-			self.municipio_estado.return_value = parent_state
+			self.municipality_state.return_value = parent_state
 			with self.subTest(parent_state=parent_state), self.assertRaises(frappe.ValidationError):
 				validate_store_location(self.doc)
-		self.municipio_estado.assert_called_with("Mercaforte Municipio", "17007", "estado")
+		self.municipality_state.assert_called_with("Mercaforte Municipality", "17007", "state")
 
 	def test_optional_coordinates_and_valid_points(self):
 		for latitude, longitude, expected in (
@@ -36,13 +36,13 @@ class TestStoreLocation(UnitTestCase):
 			(-90, 180, (-90, 180)),
 		):
 			with self.subTest(latitude=latitude, longitude=longitude):
-				self.doc.custom_mercaforte_latitud = latitude
-				self.doc.custom_mercaforte_longitud = longitude
+				self.doc.custom_mercaforte_latitude = latitude
+				self.doc.custom_mercaforte_longitude = longitude
 				validate_store_location(self.doc)
-				self.assertEqual((self.doc.custom_mercaforte_latitud, self.doc.custom_mercaforte_longitud), expected)
+				self.assertEqual((self.doc.custom_mercaforte_latitude, self.doc.custom_mercaforte_longitude), expected)
 
 	def test_invalid_coordinates(self):
-		for field, limit in (("custom_mercaforte_latitud", 90), ("custom_mercaforte_longitud", 180)):
+		for field, limit in (("custom_mercaforte_latitude", 90), ("custom_mercaforte_longitude", 180)):
 			for value in (limit + 1, -limit - 1, True, "texto", "nan", "1e999", [], {}, 10**1000):
 				doc = self.doc.copy()
 				doc[field] = value

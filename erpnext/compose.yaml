@@ -1,5 +1,5 @@
 x-customizable-image: &customizable_image
-  image: mercaforte/erpnext:v16.60.0-app0.3.1
+  image: mercaforte/erpnext:v16.60.0-app0.5.0
   pull_policy: never
   restart: ${RESTART_POLICY:-unless-stopped}
 

@@ -4,7 +4,7 @@ App única de Frappe para las personalizaciones de ERPNext de Mercaforte.
 
 - **App técnica:** `mercaforte_erpnext`
 - **Módulo:** `Mercaforte`
-- **Versión:** `0.3.1`
+- **Versión:** `0.5.0`
 - **Dependencia:** ERPNext
 
 Cada tienda se registra como Cliente. El estado y el municipio son obligatorios en el formulario, el alta rápida y la API. Los clientes nuevos tienen Morelos preseleccionado. El catálogo contiene sus 36 municipios con las claves en texto del corte de junio de 2026. [Catálogo del INEGI](https://gaia.inegi.org.mx/wscatgeo/v2/mgem/17)
@@ -16,10 +16,12 @@ El mapa abre con unos 2 km de ancho, centrado en el marcador guardado o en la ca
 La API nativa admite estos cuatro campos en el parámetro `fields` de `GET /api/resource/Customer`:
 
 ```json
-["custom_mercaforte_estado", "custom_mercaforte_municipio", "custom_mercaforte_latitud", "custom_mercaforte_longitud"]
+["custom_mercaforte_state", "custom_mercaforte_municipality", "custom_mercaforte_latitude", "custom_mercaforte_longitude"]
 ```
 
-Al actualizar desde 0.2.0, la migración convierte los puntos de `custom_mercaforte_ubicacion` a latitud y longitud antes de retirar el campo. Si hay referencias a entidades o municipios fuera de Morelos, hay que resolverlas antes de reducir el catálogo. Los clientes anteriores sin municipio deben completarlo la próxima vez que se guarden.
+Los catálogos internos son `Mercaforte State` y `Mercaforte Municipality`, con los campos `inegi_code`, `display_name` y el vínculo municipal `state`. El botón del mapa usa `custom_mercaforte_open_map`. Las etiquetas, mensajes y nombres visibles de los formularios se muestran en español.
+
+En **Vehículo**, selecciona **Tipo de vehículo** al dar de alta o editar la unidad. El campo es obligatorio en el formulario completo, el alta rápida y la API. La API expone `custom_mercaforte_vehicle_type` con los valores `CARRO`, `MOTO`, `CAMIONETA` y `CAMION`. Los vehículos anteriores a la versión 0.4.0 requieren elegir un tipo la próxima vez que se guarden.
 
 ## Instalación
 
@@ -30,7 +32,7 @@ personalizada. No se instala con `bench get-app` desde otro repositorio:
 bench --site <sitio> install-app mercaforte_erpnext
 ```
 
-Desde la carpeta de infraestructura `erpnext/`, las opciones **Inicializar** e **Iniciar** del manager construyen la imagen desde el Dockerfile local. **Inicializar** también instala la app si hace falta. Para actualizar un sitio existente, respáldalo, elige **Iniciar** y ejecuta `bench --site <sitio> migrate` en su backend. La migración sincroniza los DocTypes, los dos catálogos y los campos de Cliente.
+Desde la carpeta de infraestructura `erpnext/`, las opciones **Inicializar** e **Iniciar** del manager construyen la imagen desde el Dockerfile local. **Inicializar** también instala la app si hace falta. Esta revisión renombra los identificadores internos y se aplica sobre un sitio de desarrollo recreado, con el backend actualizado para consumir las nuevas claves. La instalación carga los DocTypes, los dos catálogos y los campos de Cliente y Vehículo.
 
 ## Convenciones para futuras personalizaciones
 
@@ -62,3 +64,5 @@ pre-commit generada por Frappe.
 ## Licencia
 
 MIT
+
+Vehicle requiere `custom_mercaforte_model_year` (1900–2200) y `custom_mercaforte_description` (1–1000 caracteres). Customer admite `custom_mercaforte_opening_hours` como texto libre opcional.

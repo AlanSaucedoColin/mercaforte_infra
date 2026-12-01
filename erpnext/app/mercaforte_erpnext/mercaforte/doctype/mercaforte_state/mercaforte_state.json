@@ -1,44 +1,33 @@
 {
  "doctype": "DocType",
- "name": "Mercaforte Municipio",
+ "name": "Mercaforte State",
  "module": "Mercaforte",
- "autoname": "field:clave",
+ "autoname": "field:inegi_code",
  "naming_rule": "By fieldname",
- "title_field": "nombre",
+ "title_field": "display_name",
  "show_title_field_in_link": 1,
- "sort_field": "nombre",
+ "sort_field": "display_name",
  "sort_order": "ASC",
  "field_order": [
-  "clave",
-  "nombre",
-  "estado"
+  "inegi_code",
+  "display_name"
  ],
  "fields": [
   {
-   "fieldname": "clave",
+   "fieldname": "inegi_code",
    "fieldtype": "Data",
    "label": "Clave INEGI",
-   "length": 5,
+   "length": 2,
    "reqd": 1,
    "set_only_once": 1,
    "in_list_view": 1
   },
   {
-   "fieldname": "nombre",
+   "fieldname": "display_name",
    "fieldtype": "Data",
    "label": "Nombre",
    "reqd": 1,
    "in_list_view": 1
-  },
-  {
-   "fieldname": "estado",
-   "fieldtype": "Link",
-   "options": "Mercaforte Estado",
-   "label": "Estado",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "search_index": 1
   }
  ],
  "permissions": [

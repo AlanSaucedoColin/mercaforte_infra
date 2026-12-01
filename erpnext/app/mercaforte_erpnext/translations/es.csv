@@ -1,0 +1,11 @@
+CARRO,Carro,Vehicle
+MOTO,Moto,Vehicle
+CAMIONETA,Camioneta,Vehicle
+CAMION,Camión,Vehicle
+Mercaforte State,Mercaforte Estado,
+Mercaforte Municipality,Mercaforte Municipio,
+Model Year,Año del modelo,
+Vehicle Description,Descripción del vehículo,
+Opening Hours,Horario de atención,
+Model Year must be an integer between 1900 and 2200.,El año del modelo debe ser un entero entre 1900 y 2200.,
+Vehicle Description must contain between 1 and 1000 characters.,La descripción del vehículo debe contener entre 1 y 1000 caracteres.,

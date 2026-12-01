@@ -12,18 +12,21 @@ required_apps = ["erpnext"]
 
 fixture_auto_order = True
 fixtures = [
-	{"dt": "Mercaforte Estado", "filters": [["name", "=", "17"]]},
-	{"dt": "Mercaforte Municipio", "filters": [["estado", "=", "17"]]},
+	{"dt": "Mercaforte State", "filters": [["name", "=", "17"]]},
+	{"dt": "Mercaforte Municipality", "filters": [["state", "=", "17"]]},
 	{
 		"dt": "Custom Field",
 		"filters": [
-			["dt", "=", "Customer"],
-			["fieldname", "in", [
-				"custom_mercaforte_estado",
-				"custom_mercaforte_municipio",
-				"custom_mercaforte_latitud",
-				"custom_mercaforte_longitud",
-				"custom_mercaforte_abrir_mapa",
+			["name", "in", [
+				"Customer-custom_mercaforte_state",
+				"Customer-custom_mercaforte_municipality",
+				"Customer-custom_mercaforte_latitude",
+				"Customer-custom_mercaforte_longitude",
+				"Customer-custom_mercaforte_open_map",
+				"Vehicle-custom_mercaforte_vehicle_type",
+				"Vehicle-custom_mercaforte_model_year",
+				"Vehicle-custom_mercaforte_description",
+				"Customer-custom_mercaforte_opening_hours",
 			]],
 		],
 	},
@@ -31,7 +34,10 @@ fixtures = [
 
 doctype_js = {"Customer": "public/js/customer.js"}
 app_include_js = ["/assets/mercaforte_erpnext/js/customer_quick_entry.js"]
-doc_events = {"Customer": {"validate": "mercaforte_erpnext.customer.validate_store_location"}}
+doc_events = {
+	"Customer": {"validate": "mercaforte_erpnext.customer.validate_store_location"},
+	"Vehicle": {"validate": "mercaforte_erpnext.vehicle.validate_vehicle"},
+}
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
