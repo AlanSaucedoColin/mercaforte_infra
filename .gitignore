@@ -1,7 +1,2 @@
 /mercaforte/config/vroom/*.log
 /mercaforte/.env
-/erpnext/.env
-/erpnext/.env.local
-/erpnext/manager.local.sh
-/erpnext/manager.prod.sh
-/tools/

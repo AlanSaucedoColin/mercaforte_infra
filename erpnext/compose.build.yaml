@@ -1,6 +1,0 @@
-services:
-  erpnext:
-    image: mercaforte/erpnext:v16.60.0-app0.5.0
-    build:
-      context: .
-      dockerfile: Dockerfile
